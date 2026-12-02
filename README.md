@@ -4,7 +4,7 @@ Website built with [Astro](https://astro.build).
 
 ## Getting started
 
-Requires Node.js 22 (see `.nvmrc`).
+Requires Node.js 24 (see `.nvmrc`).
 
 ```bash
 npm install
@@ -45,8 +45,9 @@ The two waitlist forms and the survey post JSON to the site's own API routes, wh
 | ------------------ | ------------------- | ------------- | -------------------------------------------------------------- |
 | Waitlist (2×)      | `POST /api/waitlist` | Wachtlijst    | E-mail, Bron (`hero` / `slot`), Ingeschreven op                |
 | Survey             | `POST /api/survey`   | Enquête       | Waar zit informatie, Teamgrootte, Eerst digitaal, Ingevuld op  |
+| Contact (`/contact`) | `POST /api/contact` | Contact       | Naam, E-mail, Bedrijf, Bericht, Verstuurd op                   |
 
-The routes (`src/pages/api/`) run as a Vercel function; everything else is static. They validate input, drop answers that aren't one of the listed options, and ignore submissions that fill the hidden honeypot field. Column names are fixed in `src/pages/api/waitlist.ts` and `src/lib/survey.ts`; rename them in both places together.
+The routes (`src/pages/api/`) run as a Vercel function; everything else is static. They validate input, drop answers that aren't one of the listed options, and ignore submissions that fill the hidden honeypot field. Column names are fixed in `src/pages/api/waitlist.ts`, `src/pages/api/contact.ts` and `src/lib/survey.ts`; rename a column in Baserow and in the code together.
 
 Set these environment variables in Vercel (Project → Settings → Environment Variables) and in a local `.env` for development:
 
@@ -55,6 +56,7 @@ Set these environment variables in Vercel (Project → Settings → Environment 
 | `BASEROW_TOKEN`             | A Baserow database token with **create** permission (secret) |
 | `BASEROW_WAITLIST_TABLE_ID` | `1358343`                                                 |
 | `BASEROW_SURVEY_TABLE_ID`   | `1358344`                                                 |
+| `BASEROW_CONTACT_TABLE_ID`  | `1358387`                                                 |
 | `BASEROW_API_URL`           | Optional, defaults to `https://api.baserow.io`            |
 
 ### Bot and abuse protection

@@ -87,3 +87,45 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-survey-form
     }
   });
 }
+
+for (const form of document.querySelectorAll<HTMLFormElement>('[data-contact-form]')) {
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const fields = ['name', 'email', 'message'].map(
+      (name) => form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement,
+    );
+
+    let firstInvalid: HTMLInputElement | HTMLTextAreaElement | undefined;
+    for (const field of fields) {
+      const valid = field.value.trim() !== '' && field.checkValidity();
+      if (valid) field.removeAttribute('aria-invalid');
+      else field.setAttribute('aria-invalid', 'true');
+      if (!valid && !firstInvalid) firstInvalid = field;
+    }
+    if (firstInvalid) {
+      setStatus(form, 'Vul je naam, een geldig e-mailadres en een bericht van minstens 10 tekens in.');
+      firstInvalid.focus();
+      return;
+    }
+
+    const data = new FormData(form);
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (button) button.disabled = true;
+    setStatus(form, '');
+    try {
+      await post('/api/contact', {
+        name: data.get('name'),
+        company: data.get('company'),
+        email: data.get('email'),
+        message: data.get('message'),
+        website: honeypot(form),
+      });
+      form.reset();
+      setStatus(form, 'Bedankt voor je bericht! We antwoorden zo snel mogelijk.');
+    } catch {
+      setStatus(form, FAILED);
+    } finally {
+      if (button) button.disabled = false;
+    }
+  });
+}

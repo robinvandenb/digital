@@ -1,0 +1,122 @@
+---
+import TextPage from '../layouts/TextPage.astro';
+
+const updated = '2 december 2026';
+---
+
+<TextPage
+  title="Privacy – Lade"
+  description="Welke gegevens Lade verzamelt via deze website, waarom, en wat je rechten zijn."
+  heading="Privacy"
+  intro="Kort en duidelijk: welke gegevens we via deze website verzamelen, waarom, en wat je ermee kan doen."
+>
+  <div class="prose">
+    <h2>Wie we zijn</h2>
+    <p>
+      Lade, gevestigd in Gent, is verantwoordelijk voor de gegevens die je via deze website doorgeeft.
+      Vragen over je gegevens stel je via onze <a href="/contact">contactpagina</a>.
+    </p>
+
+    <h2>Welke gegevens en waarom</h2>
+    <ul>
+      <li>
+        <strong>Wachtlijst.</strong> Je e-mailadres, via welk formulier je je inschreef en wanneer. We gebruiken
+        het enkel om je te contacteren over de pilot. Dat doen we op basis van je toestemming.
+      </li>
+      <li>
+        <strong>Korte enquête.</strong> Je antwoorden op de drie vragen. Ze worden apart van je e-mailadres
+        bewaard en helpen ons kiezen wat we eerst bouwen.
+      </li>
+      <li>
+        <strong>Contactformulier.</strong> Je naam, e-mailadres, bedrijf (als je dat invult) en je bericht, om
+        je te kunnen antwoorden.
+      </li>
+      <li>
+        <strong>Websitebezoek.</strong> We meten bezoekcijfers met Vercel Web Analytics: anoniem, samengevat en
+        zonder cookies. Om spam en misbruik van de formulieren te weren, controleert Vercel BotID bij het
+        versturen technische kenmerken van je browser. Dat doen we op basis van ons gerechtvaardigd belang
+        om de website veilig te houden.
+      </li>
+    </ul>
+
+    <h2>Waar je gegevens staan</h2>
+    <p>
+      De website draait bij Vercel; de formulieren worden verwerkt in Frankfurt. Wat je invult, bewaren we in
+      Baserow, in de Europese Unie. Vercel verwerkt daarnaast technische gegevens zoals je IP-adres om de
+      website te leveren en te beveiligen. We verkopen je gegevens niet en delen ze met niemand anders.
+    </p>
+
+    <h2>Hoe lang we ze bewaren</h2>
+    <p>
+      Je inschrijving voor de wachtlijst bewaren we tot de pilot afloopt, of tot je vraagt om ze te
+      verwijderen. Berichten via het contactformulier bewaren we tot één jaar nadat we ze afgehandeld hebben.
+    </p>
+
+    <h2>Je rechten</h2>
+    <p>
+      Je kan op elk moment vragen om je gegevens in te kijken, te verbeteren of te verwijderen, je
+      toestemming intrekken of bezwaar maken. Laat het ons weten via de <a href="/contact">contactpagina</a>.
+      Ben je niet tevreden over hoe we met je gegevens omgaan, dan kan je klacht indienen bij
+      de <a href="https://www.gegevensbeschermingsautoriteit.be" rel="noopener">Gegevensbeschermingsautoriteit</a>.
+    </p>
+
+    <p class="updated">Laatst bijgewerkt op {updated}.</p>
+  </div>
+</TextPage>
+
+<style>
+  .prose {
+    margin-top: 56px;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--color-navy);
+  }
+
+  .prose h2 {
+    margin: 40px 0 12px;
+    font-size: 21px;
+    font-weight: 600;
+  }
+
+  .prose h2:first-child {
+    margin-top: 0;
+  }
+
+  .prose p + p {
+    margin-top: 12px;
+  }
+
+  .prose ul {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .prose li {
+    padding-left: 20px;
+    position: relative;
+  }
+
+  .prose li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.7em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-steel);
+  }
+
+  .prose a {
+    text-underline-offset: 3px;
+  }
+
+  .updated {
+    margin-top: 48px !important;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-line);
+    font-size: 15px;
+    color: var(--color-text-muted);
+  }
+</style>

@@ -22,6 +22,7 @@ export default defineConfig({
       BASEROW_TOKEN: envField.string({ context: 'server', access: 'secret', optional: true }),
       BASEROW_WAITLIST_TABLE_ID: envField.number({ context: 'server', access: 'secret', optional: true }),
       BASEROW_SURVEY_TABLE_ID: envField.number({ context: 'server', access: 'secret', optional: true }),
+      BASEROW_CONTACT_TABLE_ID: envField.number({ context: 'server', access: 'secret', optional: true }),
     },
   },
 });

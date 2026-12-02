@@ -1,0 +1,65 @@
+---
+// Layout for simple content pages (privacy, contact): site header and footer around a narrow column.
+import BaseLayout from './BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+  intro?: string;
+}
+
+const { title, description, heading, intro } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+  <Header />
+  <main class="page container">
+    <div class="page__inner">
+      <h1 class="display">{heading}</h1>
+      {intro && <p class="page__intro">{intro}</p>}
+      <slot />
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .page {
+    padding-block: 96px 140px;
+  }
+
+  .page__inner {
+    max-width: 680px;
+  }
+
+  h1 {
+    font-size: 56px;
+    line-height: 1.08;
+    letter-spacing: -1.4px;
+  }
+
+  .page__intro {
+    margin-top: 20px;
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--color-text-muted);
+  }
+
+  @media (max-width: 720px) {
+    .page {
+      padding-block: 56px 88px;
+    }
+
+    h1 {
+      font-size: 40px;
+      letter-spacing: -1px;
+    }
+
+    .page__intro {
+      font-size: 17px;
+    }
+  }
+</style>
