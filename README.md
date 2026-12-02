@@ -34,4 +34,12 @@ astro.config.mjs     Astro configuration
 
 ## Deployment
 
-The site builds to static files in `dist/`, so any static host works. CI (GitHub Actions) runs a type check and build on every push and pull request.
+Hosted on [Vercel](https://vercel.com). Build settings live in `vercel.json`.
+
+- Pushes to `main` deploy to production.
+- Pushes to other branches and pull requests get preview deployments.
+- CI (GitHub Actions) also runs a type check and build on every push and pull request.
+
+### Analytics
+
+[Vercel Web Analytics](https://vercel.com/docs/analytics) is loaded on every page through the `<Analytics />` component in `src/layouts/BaseLayout.astro`. It only collects data once Analytics is enabled for the project in the Vercel dashboard (Project → Analytics → Enable). Nothing is sent during local development.
