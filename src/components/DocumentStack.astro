@@ -1,0 +1,279 @@
+---
+// Decorative illustration under the hero: a quote sheet on top of a few loose papers.
+// Laid out on a fixed 1440 × 520 stage (as in the design) that is scaled down on smaller screens.
+const parties = [
+  {
+    label: 'VAN',
+    avatar: '/images/avatar-indigo.svg',
+    name: 'Dakwerken Verhelst',
+    email: 'info@dakwerkenverhelst.be',
+    address: 'Kortrijksesteenweg 214, 9000 Gent',
+  },
+  {
+    label: 'VOOR',
+    avatar: '/images/avatar-steel.svg',
+    name: 'Familie Peeters',
+    email: 'peeters.familie@voorbeeld.be',
+    address: 'Hof ter Linden 8, 9830 Sint-Martens-Latem',
+  },
+];
+
+const lines = [
+  { description: 'Plaatsen dakgoot in zink', quantity: '12 m', price: '€ 85', amount: '€ 1.020,00' },
+  { description: 'Vernieuwen dakrand', quantity: '1', price: '€ 640', amount: '€ 640,00' },
+];
+---
+
+<div class="documents" aria-hidden="true">
+  <div class="stage">
+    <div class="sheet sheet--left"></div>
+    <div class="sheet sheet--right"></div>
+    <div class="sheet sheet--sand"></div>
+
+    <div class="quote">
+      <div class="quote__number">
+        <p class="eyebrow">OFFERTE NR</p>
+        <p class="quote__value">2026-118</p>
+      </div>
+      <div class="quote__parties">
+        {
+          parties.map((party) => (
+            <div class="party">
+              <p class="eyebrow">{party.label}</p>
+              <img class="party__avatar" src={party.avatar} width="40" height="40" alt="" />
+              <p class="party__name display">{party.name}</p>
+              <p class="party__email">{party.email}</p>
+              <p class="party__address">{party.address}</p>
+            </div>
+          ))
+        }
+      </div>
+      <div class="quote__lines">
+        <div class="row row--head eyebrow">
+          <p>OMSCHRIJVING</p>
+          <p>AANTAL</p>
+          <p>PRIJS</p>
+          <p>BEDRAG</p>
+        </div>
+        {
+          lines.map((line) => (
+            <div class="row">
+              <p class="row__desc">{line.description}</p>
+              <p>{line.quantity}</p>
+              <p>{line.price}</p>
+              <p>{line.amount}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="status">
+      <img src="/images/status-dot.svg" width="8" height="8" alt="" />
+      <span>Geordend onder Offertes</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .documents {
+    --scale: 1;
+    position: relative;
+    width: 100%;
+    height: calc(520px * var(--scale));
+    overflow: hidden;
+  }
+
+  .stage {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 1440px;
+    height: 520px;
+    transform: translateX(-50%) scale(var(--scale));
+    transform-origin: top center;
+  }
+
+  .sheet {
+    position: absolute;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: 2px;
+    box-shadow: 0 16px 40px -12px rgba(17, 24, 68, 0.06);
+  }
+
+  .sheet--left {
+    left: 157.06px;
+    top: 165.93px;
+    width: 520px;
+    height: 640px;
+    transform: rotate(-7deg);
+  }
+
+  .sheet--right {
+    left: 712.94px;
+    top: 103.07px;
+    width: 520px;
+    height: 640px;
+    transform: rotate(8deg);
+  }
+
+  .sheet--sand {
+    left: 994.72px;
+    top: 278.82px;
+    width: 280px;
+    height: 340px;
+    background: var(--color-sand);
+    transform: rotate(14deg);
+  }
+
+  .quote {
+    position: absolute;
+    left: 340px;
+    top: 60px;
+    width: 760px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: 2px;
+    box-shadow: 0 30px 80px -20px rgba(17, 24, 68, 0.1);
+    overflow: hidden;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.72px;
+    color: var(--color-steel);
+  }
+
+  .quote__number {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 28px 40px 24px;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .quote__value {
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .quote__parties {
+    display: flex;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .party {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 32px 40px 48px;
+    white-space: nowrap;
+  }
+
+  .party + .party {
+    border-left: 1px solid var(--color-line);
+  }
+
+  .party__avatar {
+    width: 40px;
+    height: 40px;
+    margin-top: 16px; /* 10px spacer + 6px gap in the design */
+  }
+
+  .party__name {
+    margin-top: 14px; /* 8px spacer + 6px gap in the design */
+    font-size: 28px;
+    letter-spacing: -0.28px;
+  }
+
+  .party__email,
+  .party__address {
+    font-size: 15px;
+  }
+
+  .party__address {
+    margin-top: 16px;
+    color: var(--color-text-muted);
+  }
+
+  .quote__lines {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 32px 40px 40px;
+  }
+
+  .row {
+    display: flex;
+    font-size: 15px;
+  }
+
+  .row p {
+    width: 120px;
+    flex: none;
+    text-align: right;
+  }
+
+  .row p:first-child {
+    flex: 1 1 0;
+    min-width: 0;
+    text-align: left;
+  }
+
+  .row--head {
+    font-size: 12px;
+  }
+
+  .row__desc {
+    font-weight: 500;
+  }
+
+  .status {
+    position: absolute;
+    left: 930px;
+    top: 40px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 16px;
+    background: var(--color-navy);
+    border-radius: 10px;
+    box-shadow: 0 12px 24px -6px rgba(17, 24, 68, 0.2);
+    color: var(--color-on-dark);
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .status img {
+    width: 8px;
+    height: 8px;
+  }
+
+  @media (max-width: 1100px) {
+    .documents {
+      --scale: 0.8;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .documents {
+      --scale: 0.62;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .documents {
+      --scale: 0.44;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .documents {
+      --scale: 0.4;
+    }
+  }
+</style>

@@ -1,0 +1,35 @@
+---
+interface Props {
+  href?: string;
+}
+
+const { href = '/' } = Astro.props;
+---
+
+<a class="logo" href={href} aria-label="Lade, naar de startpagina">
+  <img src="/images/logo-beeldmerk.svg" width="64" height="64" alt="" />
+  <span class="logo__word">Lade</span>
+</a>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    text-decoration: none;
+    color: var(--color-navy);
+  }
+
+  .logo img {
+    width: 26px;
+    height: 26px;
+    flex: none;
+  }
+
+  .logo__word {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 23px;
+    letter-spacing: -0.345px;
+  }
+</style>

@@ -1,0 +1,88 @@
+---
+import WaitlistForm from './WaitlistForm.astro';
+---
+
+<section id="inschrijven" class="signup" aria-labelledby="signup-title">
+  <div class="panel">
+    <div class="text">
+      <h2 id="signup-title" class="display section-title">Schrijf je in voor de pilot</h2>
+      <p>We nemen contact op zodra er een plek vrijkomt.</p>
+    </div>
+    <WaitlistForm id="email-signup" tone="dark" />
+  </div>
+</section>
+
+<style>
+  .signup {
+    padding: 0 40px 40px;
+    scroll-margin-top: 24px;
+  }
+
+  .panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+    max-width: 1360px;
+    margin-inline: auto;
+    padding: 104px 120px;
+    background: var(--color-navy);
+    border-radius: 28px;
+    color: var(--color-on-dark);
+  }
+
+  .text {
+    flex: 0 1 560px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .text p {
+    font-size: 18px;
+  }
+
+  .panel :global(.waitlist) {
+    flex: 0 1 500px;
+  }
+
+  @media (max-width: 1100px) {
+    .panel {
+      padding: 88px 64px;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .panel {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 32px;
+    }
+
+    .text,
+    .panel :global(.waitlist) {
+      flex: none;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .signup {
+      padding: 0 var(--gutter) var(--gutter);
+    }
+
+    .panel {
+      padding: 64px 32px;
+      border-radius: 20px;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .panel {
+      padding: 48px 24px;
+    }
+
+    .text p {
+      font-size: 17px;
+    }
+  }
+</style>

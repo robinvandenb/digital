@@ -1,0 +1,180 @@
+@import '@fontsource-variable/hanken-grotesk';
+@import '@fontsource-variable/bricolage-grotesque/opsz.css';
+
+:root {
+  /* Colour tokens (from the Figma file) */
+  --color-paper: #faf9f7;
+  --color-surface: #ffffff;
+  --color-navy: #111844;
+  --color-indigo: #4b5694;
+  --color-text-muted: #4b5694;
+  --color-steel: #7288ae;
+  --color-sand: #eae0cf;
+  --color-on-dark: #eae0cf;
+  --color-line: #7288ae;
+  --color-line-soft: rgba(114, 136, 174, 0.2);
+
+  --font-body: 'Hanken Grotesk Variable', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Hanken Grotesk Variable', system-ui, sans-serif;
+
+  --content-width: 1120px;
+  --gutter: 16px;
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-navy);
+  font-family: var(--font-body);
+  line-height: normal;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+fieldset {
+  border: 0;
+  min-width: 0;
+}
+
+img,
+svg {
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-indigo);
+  outline-offset: 3px;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--content-width) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 24px;
+  border: 0;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: normal;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.btn--navy {
+  background: var(--color-navy);
+  color: var(--color-on-dark);
+}
+
+.btn--navy:hover {
+  background: #1f2863;
+}
+
+.btn--sand {
+  background: var(--color-sand);
+  color: var(--color-navy);
+}
+
+.btn--sand:hover {
+  background: #f3ecdf;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* Section headings shared by several sections */
+.section-title {
+  font-size: 44px;
+  line-height: 1.12;
+  letter-spacing: -0.66px;
+}
+
+.section-title--sm {
+  font-size: 40px;
+  letter-spacing: -0.6px;
+}
+
+@media (max-width: 720px) {
+  .section-title {
+    font-size: 34px;
+    letter-spacing: -0.5px;
+  }
+
+  .section-title--sm {
+    font-size: 32px;
+  }
+}

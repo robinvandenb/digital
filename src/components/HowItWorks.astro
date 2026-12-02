@@ -1,0 +1,139 @@
+---
+const steps = [
+  {
+    title: 'Jij geeft het door',
+    text: 'Op de manier die jou het minst tijd kost. Je hoeft er geen nieuwe software voor te leren.',
+  },
+  {
+    title: 'Wij ordenen het',
+    text: 'Alles krijgt een vaste plek, dubbels gaan eruit en waar iets ontbreekt, vragen we het na.',
+  },
+  {
+    title: 'Jij vindt alles terug',
+    text: 'Op één plek, doorzoekbaar, en bruikbaar in de tools waar je al mee werkt, ook je AI-assistent.',
+  },
+];
+---
+
+<section id="zo-werkt-het" class="how" aria-labelledby="how-title">
+  <div class="panel">
+    <h2 id="how-title" class="display">Zo werkt het</h2>
+    <ol class="steps">
+      {
+        steps.map((step, i) => (
+          <li>
+            <p class="step__label">Stap {i + 1}</p>
+            <h3 class="display">{step.title}</h3>
+            <p class="step__text">{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .how {
+    padding-inline: 40px;
+    scroll-margin-top: 24px;
+  }
+
+  .panel {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+    max-width: 1360px;
+    margin-inline: auto;
+    padding: 112px 120px;
+    background: var(--color-navy);
+    border-radius: 28px;
+    color: var(--color-on-dark);
+  }
+
+  h2 {
+    font-size: 44px;
+    letter-spacing: -0.66px;
+  }
+
+  .steps {
+    display: flex;
+  }
+
+  li {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-inline: 40px;
+  }
+
+  li:first-child {
+    padding-left: 0;
+  }
+
+  li + li {
+    border-left: 1px solid var(--color-steel);
+  }
+
+  .step__label {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-steel);
+  }
+
+  h3 {
+    font-size: 26px;
+    letter-spacing: -0.26px;
+  }
+
+  .step__text {
+    font-size: 17px;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 1100px) {
+    .panel {
+      padding: 88px 64px;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .how {
+      padding-inline: var(--gutter);
+    }
+
+    .panel {
+      gap: 40px;
+      padding: 64px 32px;
+      border-radius: 20px;
+    }
+
+    .steps {
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    li,
+    li:first-child {
+      padding: 0;
+    }
+
+    li + li {
+      border-left: 0;
+      border-top: 1px solid var(--color-steel);
+      padding-top: 28px;
+    }
+  }
+
+  @media (max-width: 720px) {
+    h2 {
+      font-size: 34px;
+      letter-spacing: -0.5px;
+    }
+
+    .panel {
+      padding: 48px 24px;
+    }
+  }
+</style>

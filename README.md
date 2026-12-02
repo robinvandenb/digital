@@ -25,12 +25,26 @@ The dev server runs at http://localhost:4321.
 ## Project structure
 
 ```text
-public/              Static assets served as-is (favicon, images, robots.txt)
+public/              Static assets served as-is (favicon, images)
 src/
-  layouts/           Shared page layouts
+  components/        Page sections (Header, Hero, Survey, Faq, ...)
+  layouts/           Shared page layout (fonts, analytics)
   pages/             File-based routes; each file becomes a page
+  scripts/forms.ts   Client-side handling for the waitlist forms and survey
+  styles/global.css  Colour tokens, fonts and shared styles
 astro.config.mjs     Astro configuration
 ```
+
+## Forms
+
+The waitlist forms and the survey post JSON to the URLs in these environment variables (set them in Vercel → Project → Settings → Environment Variables):
+
+| Variable                   | Payload                                             |
+| -------------------------- | --------------------------------------------------- |
+| `PUBLIC_WAITLIST_ENDPOINT` | `{ "email": "...", "source": "email-hero-form" }`   |
+| `PUBLIC_SURVEY_ENDPOINT`   | `{ "bron": [...], "grootte": "...", "eerst": "..." }` |
+
+While they are unset, the forms show their success message but **nothing is sent or stored**.
 
 ## Deployment
 

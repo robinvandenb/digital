@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="122.242" height="132.242" viewBox="0 0 122.242 132.242" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Paperclip" filter="url(#filter0_d_0_67)">
+<path id="Vector" d="M109.442 55.25L63.4917 101.2C57.8625 106.829 50.2276 109.992 42.2667 109.992C34.3058 109.992 26.6709 106.829 21.0417 101.2C15.4125 95.5708 12.25 87.9359 12.25 79.975C12.25 72.0141 15.4125 64.3792 21.0417 58.75L63.8917 15.9C67.6445 12.1406 72.737 10.0259 78.049 10.0212C83.361 10.0165 88.4572 12.1222 92.2167 15.875C95.9761 19.6278 98.0908 24.7204 98.0955 30.0323C98.1002 35.3443 95.9945 40.4406 92.2417 44.2L49.2917 87.05C47.4153 88.9264 44.8703 89.9806 42.2167 89.9806C39.563 89.9806 37.0181 88.9264 35.1417 87.05C33.2653 85.1736 32.2111 82.6286 32.2111 79.975C32.2111 77.3214 33.2653 74.7764 35.1417 72.9L77.5917 30.5" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" stroke="#7288AE"/>
+</g>
+<defs>
+<filter id="filter0_d_0_67" x="-7.75832" y="0" width="140" height="140" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feMorphology radius="4" operator="erode" in="SourceAlpha" result="effect1_dropShadow_0_67"/>
+<feOffset dy="10"/>
+<feGaussianBlur stdDeviation="7"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.067 0 0 0 0 0.094 0 0 0 0 0.267 0 0 0 0.15 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_67"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_67" result="shape"/>
+</filter>
+</defs>
+</svg>

@@ -1,0 +1,63 @@
+---
+// TODO: replace the placeholder hrefs once the pages / profiles exist.
+const links = [
+  { href: '#', label: 'Privacy' },
+  { href: '#', label: 'Contact' },
+  { href: '#', label: 'LinkedIn' },
+];
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <p>© {year} Lade, Gent</p>
+  <ul>
+    {
+      links.map((link) => (
+        <li>
+          <a href={link.href}>{link.label}</a>
+        </li>
+      ))
+    }
+  </ul>
+</footer>
+
+<style>
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding: 36px 80px;
+    font-size: 14px;
+    color: var(--color-text-muted);
+  }
+
+  ul {
+    display: flex;
+    gap: 28px;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 860px) {
+    .footer {
+      padding: 28px var(--gutter);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .footer {
+      flex-direction: column-reverse;
+      align-items: flex-start;
+    }
+  }
+</style>

@@ -1,0 +1,181 @@
+---
+import WaitlistForm from './WaitlistForm.astro';
+import DocumentStack from './DocumentStack.astro';
+
+const assurances = ['Niets nieuws om te leren', 'Je data blijft in Europa', 'Altijd mee te nemen'];
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="paperclip" aria-hidden="true">
+    <img src="/images/paperclip.svg" width="122.242" height="132.242" alt="" />
+  </div>
+
+  <div class="hero__content container">
+    <p class="label">Pilot voor Vlaamse KMO’s, start begin 2027</p>
+    <h1 id="hero-title" class="display">
+      Eindelijk alles digitaal, zonder <br class="wide-only" />er een project van te maken
+    </h1>
+    <p class="lead">
+      Mappen, losse notities en afspraken die alleen in iemands hoofd zitten, komen geordend op één
+      plek terecht. Jij geeft door wat je hebt, wij doen de rest.
+    </p>
+    <div class="hero__form">
+      <WaitlistForm id="email-hero" tone="light" />
+    </div>
+    <ul class="assurances">
+      {
+        assurances.map((item) => (
+          <li>
+            <img src="/images/icon-check-circle.svg" width="22" height="22" alt="" />
+            {item}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<DocumentStack />
+
+<style>
+  .hero {
+    position: relative;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding: 120px 0 72px;
+  }
+
+  .hero__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    text-align: center;
+  }
+
+  .label {
+    padding: 7px 14px;
+    background: var(--color-sand);
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  h1 {
+    font-size: 80px;
+    line-height: 1.04;
+    letter-spacing: -2.4px;
+  }
+
+  .lead {
+    max-width: 660px;
+    font-size: 20px;
+    line-height: 1.55;
+    color: var(--color-text-muted);
+  }
+
+  .hero__form {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 32px; /* 4px spacer item in the design, plus the extra 28px flex gap it adds */
+  }
+
+  .assurances {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px 40px;
+    padding-top: 20px;
+  }
+
+  .assurances li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--color-indigo);
+    white-space: nowrap;
+  }
+
+  .assurances img {
+    width: 22px;
+    height: 22px;
+    flex: none;
+  }
+
+  /* Paperclip: a 120px box rotated -20deg, centred in the 153.8px bounding box at (90, 189) of the 1440px frame
+     The frame measures from the top of the page; the hero starts 100px down (28px padding + 72px nav). */
+  .paperclip {
+    position: absolute;
+    left: 106.9px;
+    top: calc(205.86px - 100px);
+    width: 120px;
+    height: 120px;
+    transform: rotate(-20deg);
+    pointer-events: none;
+  }
+
+  .paperclip img {
+    position: absolute;
+    top: 0;
+    left: -2.244px;
+    width: 122.242px;
+    height: 132.242px;
+    max-width: none;
+  }
+
+  @media (max-width: 1240px) {
+    h1 {
+      font-size: 64px;
+      letter-spacing: -1.9px;
+    }
+
+    .paperclip {
+      left: 24px;
+    }
+  }
+
+  @media (max-width: 1040px) {
+    .wide-only {
+      display: none;
+    }
+
+    .paperclip {
+      display: none;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .hero {
+      padding: 72px 0 48px;
+    }
+
+    .hero__content {
+      gap: 24px;
+    }
+
+    h1 {
+      font-size: 44px;
+      letter-spacing: -1.2px;
+    }
+
+    .lead {
+      font-size: 18px;
+    }
+
+    .assurances {
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+  }
+
+  @media (max-width: 400px) {
+    h1 {
+      font-size: 38px;
+      letter-spacing: -1px;
+    }
+  }
+</style>
