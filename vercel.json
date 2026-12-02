@@ -3,6 +3,6 @@
   "framework": "astro",
   "installCommand": "npm ci",
   "buildCommand": "npm run build",
-  "outputDirectory": "dist",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "regions": ["fra1"]
 }

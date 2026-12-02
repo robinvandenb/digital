@@ -1,20 +1,9 @@
 /**
  * Client-side handling for the waitlist forms and the survey.
- *
- * Submissions are POSTed as JSON to the endpoints below. They are not wired up yet:
- * set PUBLIC_WAITLIST_ENDPOINT / PUBLIC_SURVEY_ENDPOINT (e.g. in Vercel's project
- * environment variables) once there is somewhere to store sign-ups. Until then the
- * forms show their success state but nothing is sent.
+ * Entries are posted to the site's own API routes (src/pages/api), which store them in Baserow.
  */
-const WAITLIST_ENDPOINT: string | undefined = import.meta.env.PUBLIC_WAITLIST_ENDPOINT;
-const SURVEY_ENDPOINT: string | undefined = import.meta.env.PUBLIC_SURVEY_ENDPOINT;
-
-async function send(endpoint: string | undefined, payload: Record<string, unknown>) {
-  if (!endpoint) {
-    console.warn('[forms] No endpoint configured; submission not sent.', payload);
-    return;
-  }
-  const response = await fetch(endpoint, {
+async function post(path: string, payload: Record<string, unknown>) {
+  const response = await fetch(path, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
@@ -26,6 +15,12 @@ function setStatus(form: HTMLFormElement, message: string) {
   const status = form.querySelector<HTMLElement>('[data-status]');
   if (status) status.textContent = message;
 }
+
+function honeypot(form: HTMLFormElement) {
+  return form.querySelector<HTMLInputElement>('input[name="website"]')?.value ?? '';
+}
+
+const FAILED = 'Dat lukte niet. Probeer het later nog eens.';
 
 for (const form of document.querySelectorAll<HTMLFormElement>('[data-waitlist-form]')) {
   form.addEventListener('submit', async (event) => {
@@ -44,12 +39,13 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-waitlist-fo
     input.removeAttribute('aria-invalid');
 
     if (button) button.disabled = true;
+    setStatus(form, '');
     try {
-      await send(WAITLIST_ENDPOINT, { email, source: form.id || 'waitlist' });
+      await post('/api/waitlist', { email, source: form.dataset.source, website: honeypot(form) });
       form.reset();
       setStatus(form, 'Bedankt! We laten van ons horen zodra er een plek vrijkomt.');
     } catch {
-      setStatus(form, 'Dat lukte niet. Probeer het later nog eens.');
+      setStatus(form, FAILED);
     } finally {
       if (button) button.disabled = false;
     }
@@ -73,11 +69,13 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-survey-form
 
     const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
     if (button) button.disabled = true;
+    setStatus(form, '');
     try {
-      await send(SURVEY_ENDPOINT, answers);
+      await post('/api/survey', { ...answers, website: honeypot(form) });
+      form.reset();
       setStatus(form, 'Bedankt voor je antwoorden!');
     } catch {
-      setStatus(form, 'Dat lukte niet. Probeer het later nog eens.');
+      setStatus(form, FAILED);
     } finally {
       if (button) button.disabled = false;
     }

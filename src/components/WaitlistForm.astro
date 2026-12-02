@@ -3,12 +3,17 @@ interface Props {
   /** `light` = navy button on a light background; `dark` = sand button on the navy panel. */
   tone?: 'light' | 'dark';
   id: string;
+  /** Stored with the sign-up so you can see which form it came from. */
+  source: 'hero' | 'slot';
 }
 
-const { tone = 'light', id } = Astro.props;
+const { tone = 'light', id, source } = Astro.props;
 ---
 
-<form id={`${id}-form`} class:list={['waitlist', `waitlist--${tone}`]} data-waitlist-form novalidate>
+<form id={`${id}-form`} class:list={['waitlist', `waitlist--${tone}`]} data-waitlist-form data-source={source} novalidate>
+  <div class="hp" aria-hidden="true">
+    <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+  </div>
   <div class="waitlist__row">
     <label class="visually-hidden" for={id}>E-mailadres</label>
     <input
@@ -31,6 +36,14 @@ const { tone = 'light', id } = Astro.props;
   .waitlist {
     width: 100%;
     max-width: 500px;
+  }
+
+  .hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
   }
 
   .waitlist__row {

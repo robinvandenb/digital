@@ -30,6 +30,8 @@ src/
   components/        Page sections (Header, Hero, Survey, Faq, ...)
   layouts/           Shared page layout (fonts, analytics)
   pages/             File-based routes; each file becomes a page
+  lib/               Baserow client and shared survey definition
+  pages/api/         Form endpoints (Vercel functions)
   scripts/forms.ts   Client-side handling for the waitlist forms and survey
   styles/global.css  Colour tokens, fonts and shared styles
 astro.config.mjs     Astro configuration
@@ -37,18 +39,29 @@ astro.config.mjs     Astro configuration
 
 ## Forms
 
-The waitlist forms and the survey post JSON to the URLs in these environment variables (set them in Vercel → Project → Settings → Environment Variables):
+The two waitlist forms and the survey post JSON to the site's own API routes, which store each entry as a row in Baserow (database **Lade website**):
 
-| Variable                   | Payload                                             |
-| -------------------------- | --------------------------------------------------- |
-| `PUBLIC_WAITLIST_ENDPOINT` | `{ "email": "...", "source": "email-hero-form" }`   |
-| `PUBLIC_SURVEY_ENDPOINT`   | `{ "bron": [...], "grootte": "...", "eerst": "..." }` |
+| Form               | API route           | Baserow table | Columns                                                        |
+| ------------------ | ------------------- | ------------- | -------------------------------------------------------------- |
+| Waitlist (2×)      | `POST /api/waitlist` | Wachtlijst    | E-mail, Bron (`hero` / `slot`), Ingeschreven op                |
+| Survey             | `POST /api/survey`   | Enquête       | Waar zit informatie, Teamgrootte, Eerst digitaal, Ingevuld op  |
 
-While they are unset, the forms show their success message but **nothing is sent or stored**.
+The routes (`src/pages/api/`) run as a Vercel function; everything else is static. They validate input, drop answers that aren't one of the listed options, and ignore submissions that fill the hidden honeypot field. Column names are fixed in `src/pages/api/waitlist.ts` and `src/lib/survey.ts`; rename them in both places together.
+
+Set these environment variables in Vercel (Project → Settings → Environment Variables) and in a local `.env` for development:
+
+| Variable                    | Value                                                     |
+| --------------------------- | --------------------------------------------------------- |
+| `BASEROW_TOKEN`             | A Baserow database token with **create** permission (secret) |
+| `BASEROW_WAITLIST_TABLE_ID` | `1358343`                                                 |
+| `BASEROW_SURVEY_TABLE_ID`   | `1358344`                                                 |
+| `BASEROW_API_URL`           | Optional, defaults to `https://api.baserow.io`            |
+
+Without them, the forms show an error ("Dat lukte niet…") and keep what the visitor typed; nothing is lost silently.
 
 ## Deployment
 
-Hosted on [Vercel](https://vercel.com). Build settings live in `vercel.json`.
+Hosted on [Vercel](https://vercel.com) with the `@astrojs/vercel` adapter. Build settings live in `vercel.json`; functions are pinned to Frankfurt (`fra1`).
 
 - Pushes to `main` deploy to production.
 - Pushes to other branches and pull requests get preview deployments.

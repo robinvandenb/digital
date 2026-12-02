@@ -1,31 +1,5 @@
 ---
-type Question = {
-  name: string;
-  legend: string;
-  type: 'checkbox' | 'radio';
-  options: string[];
-};
-
-const questions: Question[] = [
-  {
-    name: 'bron',
-    legend: 'Waar zit jullie informatie vandaag?',
-    type: 'checkbox',
-    options: ['In mappen en kasten', 'In iemands hoofd', 'In mails', 'In Excel', 'Verspreid over apps'],
-  },
-  {
-    name: 'grootte',
-    legend: 'Met hoeveel zijn jullie?',
-    type: 'radio',
-    options: ['Alleen ik', '2 tot 10', '11 tot 50', 'Meer dan 50'],
-  },
-  {
-    name: 'eerst',
-    legend: 'Wat wil je als eerste digitaal?',
-    type: 'radio',
-    options: ['Offertes en facturen', 'Werkbonnen', 'Klantgegevens', 'Werkwijze en afspraken', 'Iets anders'],
-  },
-];
+import { surveyQuestions as questions } from '../lib/survey';
 ---
 
 <section class="survey" aria-labelledby="survey-title">
@@ -38,6 +12,9 @@ const questions: Question[] = [
     </div>
 
     <form class="questions" data-survey-form>
+      <div class="hp" aria-hidden="true">
+        <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+      </div>
       {
         questions.map((q) => (
           <fieldset>
@@ -179,6 +156,14 @@ const questions: Question[] = [
   .option:has(input:focus-visible) {
     outline: 2px solid var(--color-indigo);
     outline-offset: 2px;
+  }
+
+  .hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
   }
 
   .survey__status {
