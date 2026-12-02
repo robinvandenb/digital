@@ -61,10 +61,9 @@ Set these environment variables in Vercel (Project → Settings → Environment 
 
 Layered so that cheap checks run first and blocked traffic costs as little as possible:
 
-1. **Vercel Firewall (edge, before the function runs, so blocked requests aren't billed as invocations).** Project → Firewall → Rules:
-   - *Forms: only POST*: deny requests to `/api/*` whose method isn't `POST`.
-   - *Forms: require BotID header*: deny `/api/*` requests without the `x-is-human` header that the BotID script adds.
-   - *Forms: rate limit*: max 5 requests per minute per IP on `/api/waitlist` and `/api/survey`.
+1. **Vercel Firewall (edge, before the function runs, so blocked requests aren't billed as invocations).**
+   - *In `vercel.json` (deployed with the code):* any request to `/api/*` without the `x-is-human` header that the BotID script adds is denied. This also stops crawlers and plain `curl`/script traffic, and every non-POST request (BotID only tags the form POSTs).
+   - *Rate limit (set in the dashboard, Project → Firewall → Rules):* max 5 requests per minute per IP on paths starting with `/api/`. `vercel.json` can't express rate limits.
 2. **Vercel BotID (in the function).** `src/scripts/forms.ts` loads the invisible BotID check in the browser; `rejectBots()` in `src/lib/protect.ts` rejects bots with a 403 before the body is read or Baserow is called. In local development BotID always answers "human".
 3. **Honeypot and validation.** A hidden `website` field that only bots fill in, plus strict validation of every field.
 4. **`maxDuration: 10`** on the function, so no single request can run (and bill) long.
@@ -73,7 +72,7 @@ Without the Baserow variables, the forms show an error ("Dat lukte niet…") and
 
 ## Deployment
 
-Hosted on [Vercel](https://vercel.com) with the `@astrojs/vercel` adapter. Build settings live in `vercel.json`; functions are pinned to Frankfurt (`fra1`).
+Hosted on [Vercel](https://vercel.com) with the `@astrojs/vercel` adapter. Build settings and the edge deny rule live in `vercel.json`; functions are pinned to Frankfurt (`fra1`). `vercel.json` uses `routes`, so `cleanUrls`/`rewrites`/`redirects`/`headers` can't be added there; express them as `routes` entries instead.
 
 - Pushes to `main` deploy to production.
 - Pushes to other branches and pull requests get preview deployments.

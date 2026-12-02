@@ -3,6 +3,12 @@
   "framework": "astro",
   "installCommand": "npm ci",
   "buildCommand": "npm run build",
-  "cleanUrls": true,
-  "regions": ["fra1"]
+  "regions": ["fra1"],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "missing": [{ "type": "header", "key": "x-is-human" }],
+      "mitigate": { "action": "deny" }
+    }
+  ]
 }
