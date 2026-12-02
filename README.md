@@ -25,7 +25,7 @@ The dev server runs at http://localhost:4321.
 ## Project structure
 
 ```text
-public/              Static assets served as-is (favicon, images)
+public/              Static assets served as-is (images, icons, og.png, web manifest)
 src/
   components/        Page sections (Header, Hero, Survey, Faq, ...)
   layouts/           Shared page layout (fonts, analytics)
@@ -71,6 +71,15 @@ Layered so that cheap checks run first and blocked traffic costs as little as po
 4. **`maxDuration: 10`** on the function, so no single request can run (and bill) long.
 
 Without the Baserow variables, the forms show an error ("Dat lukte niet…") and keep what the visitor typed; nothing is lost silently.
+
+## SEO and AI search (GEO)
+
+- **Copy in one place:** `src/lib/content.ts` holds the FAQ, steps, capabilities and key facts used by the page, the structured data and `/llms.txt`. Change text there.
+- **Head tags** (`src/layouts/BaseLayout.astro`): title, description, canonical URL, `hreflang`, Open Graph / Twitter cards with `/og.png`, icons, font preloads.
+- **Structured data** (`src/lib/schema.ts`): Organization, WebSite, Service, HowTo, FAQPage, WebPage/ContactPage and breadcrumbs as JSON-LD.
+- **Crawl files:** `/robots.txt` (everyone welcome incl. AI crawlers, `/api/` excluded), `/sitemap.xml` (add new pages to `src/pages/sitemap.xml.ts`), `/llms.txt` (plain-text summary for AI assistants).
+- **URLs:** no trailing slashes (`/privacy/` redirects to `/privacy`); unknown URLs get the static `404.html` without invoking the function.
+- **Speed:** CSS is inlined and the two main fonts are preloaded.
 
 ## Deployment
 

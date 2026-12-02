@@ -4,8 +4,11 @@ import vercel from '@astrojs/vercel';
 
 // https://docs.astro.build/en/reference/configuration-reference/
 export default defineConfig({
-  // Set this to your production URL once you have one (used for canonical URLs and sitemaps).
-  // site: 'https://example.com',
+  site: 'https://lade.be',
+  // One URL per page (/privacy, not /privacy/), so search engines don't see duplicates.
+  trailingSlash: 'never',
+  // Inline the (small) stylesheet: one render-blocking request less, faster first paint.
+  build: { inlineStylesheets: 'always' },
 
   // Pages are prerendered to static HTML; only routes that opt out (the form APIs in src/pages/api)
   // run as Vercel serverless functions.

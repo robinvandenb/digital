@@ -3,18 +3,24 @@
 import BaseLayout from './BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { site } from '../lib/content';
+import { graph, organization, website, webPage } from '../lib/schema';
 
 interface Props {
   title: string;
   description: string;
   heading: string;
   intro?: string;
+  /** schema.org page type, e.g. 'ContactPage'. */
+  pageType?: string;
 }
 
-const { title, description, heading, intro } = Astro.props;
+const { title, description, heading, intro, pageType = 'WebPage' } = Astro.props;
+const url = new URL(Astro.url.pathname.replace(/\/+$/, ''), site.url).href;
+const jsonLd = graph(organization, website, webPage({ url, title, description, type: pageType, breadcrumb: heading }));
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
   <Header />
   <main class="page container">
     <div class="page__inner">

@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout title="Pagina niet gevonden – Lade" description="Deze pagina bestaat niet (meer)." noindex>
+  <Header />
+  <main class="notfound container">
+    <p class="code">404</p>
+    <h1 class="display">Deze pagina vinden we niet terug</h1>
+    <p class="text">Misschien is de link verouderd. Op de startpagina vind je alles over Lade.</p>
+    <a class="btn btn--navy" href="/">Naar de startpagina</a>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .notfound {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding-block: 120px 160px;
+  }
+
+  .code {
+    padding: 7px 14px;
+    background: var(--color-sand);
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  h1 {
+    max-width: 680px;
+    font-size: 56px;
+    line-height: 1.08;
+    letter-spacing: -1.4px;
+  }
+
+  .text {
+    max-width: 560px;
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--color-text-muted);
+  }
+
+  @media (max-width: 720px) {
+    .notfound {
+      padding-block: 72px 96px;
+    }
+
+    h1 {
+      font-size: 38px;
+      letter-spacing: -1px;
+    }
+  }
+</style>

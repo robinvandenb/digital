@@ -9,12 +9,23 @@ import Survey from '../components/Survey.astro';
 import Faq from '../components/Faq.astro';
 import Signup from '../components/Signup.astro';
 import Footer from '../components/Footer.astro';
+import { site } from '../lib/content';
+import { graph, organization, website, service, howTo, faqPage, webPage } from '../lib/schema';
+
+const title = 'Lade – Digitaliseer je KMO zonder er een project van te maken';
+const description =
+  'Lade zet de mappen, notities en afspraken van je KMO geordend op één plek, zonder nieuwe software te leren. Gratis pilot voor Vlaamse KMO’s vanaf begin 2027.';
+const jsonLd = graph(
+  organization,
+  website,
+  service,
+  howTo,
+  faqPage,
+  webPage({ url: `${site.url}/`, title, description }),
+);
 ---
 
-<BaseLayout
-  title="Lade – Eindelijk alles digitaal, zonder er een project van te maken"
-  description="Mappen, losse notities en afspraken die alleen in iemands hoofd zitten, komen geordend op één plek terecht. Pilot voor Vlaamse KMO’s, start begin 2027."
->
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
   <Header />
   <main>
     <Hero />
