@@ -178,3 +178,106 @@ input {
     font-size: 32px;
   }
 }
+
+/* Long-form text (privacy statement, guides) */
+.prose {
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--color-navy);
+}
+
+.prose h2 {
+  margin: 48px 0 14px;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.prose h3 {
+  margin: 28px 0 8px;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose p + p,
+.prose ul + p,
+.prose ol + p,
+.prose p + ul,
+.prose p + ol {
+  margin-top: 14px;
+}
+
+.prose ul,
+.prose ol {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.prose ul > li {
+  position: relative;
+  padding-left: 20px;
+}
+
+.prose ul > li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-steel);
+}
+
+.prose ol {
+  counter-reset: step;
+}
+
+.prose ol > li {
+  position: relative;
+  padding-left: 36px;
+  counter-increment: step;
+}
+
+.prose ol > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0.1em;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--color-sand);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.prose a {
+  text-underline-offset: 3px;
+}
+
+.prose code {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line-soft);
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 720px) {
+  .prose {
+    font-size: 16px;
+  }
+
+  .prose h2 {
+    font-size: 22px;
+  }
+}

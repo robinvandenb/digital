@@ -1,0 +1,254 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Signup from '../../components/Signup.astro';
+import { site } from '../../lib/content';
+import { graph, organization, website, service, webPage, article, faqList, breadcrumbs } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('gidsen');
+  return guides.map((guide) => ({ params: { slug: guide.id }, props: { guide, all: guides } }));
+}
+
+interface Props {
+  guide: CollectionEntry<'gidsen'>;
+  all: CollectionEntry<'gidsen'>[];
+}
+
+const { guide, all } = Astro.props;
+const { Content } = await render(guide);
+const data = guide.data;
+const url = `${site.url}/gids/${guide.id}`;
+const related = all.filter((g) => g.id !== guide.id).sort((a, b) => a.data.order - b.data.order);
+const dateLabel = new Intl.DateTimeFormat('nl-BE', { day: 'numeric', month: 'long', year: 'numeric' }).format(
+  data.updated,
+);
+
+const jsonLd = graph(
+  organization,
+  website,
+  service,
+  webPage({ url, title: data.title, description: data.description }),
+  article({ url, headline: data.heading, description: data.description, published: data.published, updated: data.updated }),
+  ...(data.faq.length ? [faqList(data.faq)] : []),
+  breadcrumbs([
+    { name: 'Gidsen', url: `${site.url}/gids` },
+    { name: data.label, url },
+  ]),
+);
+---
+
+<BaseLayout title={data.title} description={data.description} jsonLd={jsonLd}>
+  <Header />
+  <main>
+    <article class="guide container">
+      <nav class="crumbs" aria-label="Kruimelpad">
+        <a href="/">Lade</a><span aria-hidden="true">/</span><a href="/gids">Gidsen</a><span aria-hidden="true">/</span
+        ><span aria-current="page">{data.label}</span>
+      </nav>
+      <h1 class="display">{data.heading}</h1>
+      <p class="intro">{data.intro}</p>
+      <p class="meta">Bijgewerkt op <time datetime={data.updated.toISOString().slice(0, 10)}>{dateLabel}</time></p>
+
+      <div class="prose body">
+        <Content />
+      </div>
+
+      {
+        data.faq.length > 0 && (
+          <section class="faq" aria-labelledby="guide-faq">
+            <h2 id="guide-faq">Veelgestelde vragen</h2>
+            <dl>
+              {data.faq.map((item) => (
+                <div class="item">
+                  <dt>{item.question}</dt>
+                  <dd>{item.answer}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )
+      }
+    </article>
+
+    <aside class="related container" aria-labelledby="related-title">
+      <h2 id="related-title" class="display">Lees ook</h2>
+      <ul>
+        {
+          related.map((g) => (
+            <li>
+              <a href={`/gids/${g.id}`}>
+                <span class="related__title">{g.data.heading}</span>
+                <span class="related__text">{g.data.description}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </aside>
+
+    <Signup source="gids" />
+  </main>
+  <Footer />
+</BaseLayout>
+
+<script>
+  import '../../scripts/forms';
+</script>
+
+<style>
+  .guide {
+    padding-block: 72px 96px;
+  }
+
+  .guide > * {
+    max-width: 720px;
+  }
+
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--color-text-muted);
+  }
+
+  .crumbs a {
+    text-decoration: none;
+  }
+
+  .crumbs a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  h1 {
+    margin-top: 28px;
+    font-size: 52px;
+    line-height: 1.08;
+    letter-spacing: -1.3px;
+  }
+
+  .intro {
+    margin-top: 20px;
+    font-size: 20px;
+    line-height: 1.55;
+    color: var(--color-text-muted);
+  }
+
+  .meta {
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--color-text-muted);
+  }
+
+  .body {
+    margin-top: 48px;
+    padding-top: 8px;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .faq {
+    margin-top: 64px;
+  }
+
+  .faq h2 {
+    font-size: 26px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .faq .item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-block: 20px;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .faq dt {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .faq dd {
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--color-text-muted);
+  }
+
+  .related {
+    padding-bottom: 96px;
+  }
+
+  .related h2 {
+    font-size: 32px;
+    letter-spacing: -0.5px;
+    margin-bottom: 24px;
+  }
+
+  .related ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .related a {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 100%;
+    padding: 24px 24px 28px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line-soft);
+    border-radius: 12px;
+    text-decoration: none;
+    transition: border-color 0.15s ease;
+  }
+
+  .related a:hover {
+    border-color: var(--color-line);
+  }
+
+  .related__title {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .related__text {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--color-text-muted);
+  }
+
+  @media (max-width: 960px) {
+    .related ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 720px) {
+    .guide {
+      padding-block: 48px 72px;
+    }
+
+    h1 {
+      font-size: 36px;
+      letter-spacing: -0.8px;
+    }
+
+    .intro {
+      font-size: 18px;
+    }
+
+    .related {
+      padding-bottom: 72px;
+    }
+
+    .related h2 {
+      font-size: 26px;
+    }
+  }
+</style>

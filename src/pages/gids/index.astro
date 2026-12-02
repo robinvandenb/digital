@@ -1,0 +1,70 @@
+---
+import { getCollection } from 'astro:content';
+import TextPage from '../../layouts/TextPage.astro';
+
+const guides = (await getCollection('gidsen')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<TextPage
+  title="Gidsen: papierloos werken als KMO | Lade"
+  description="Praktische gidsen voor Vlaamse KMO’s: papierloos werken, werkbonnen en facturen digitaliseren, en bedrijfskennis vastleggen."
+  heading="Gidsen"
+  intro="Praktische uitleg voor KMO’s die minder op papier en minder in één hoofd willen werken. Geen jargon, wel concrete stappen."
+  pageType="CollectionPage"
+>
+  <ul class="list">
+    {
+      guides.map((g) => (
+        <li>
+          <a href={`/gids/${g.id}`}>
+            <span class="title">{g.data.heading}</span>
+            <span class="text">{g.data.description}</span>
+            <span class="more" aria-hidden="true">Lees de gids →</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</TextPage>
+
+<style>
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 48px;
+  }
+
+  a {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 28px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line-soft);
+    border-radius: 12px;
+    text-decoration: none;
+    transition: border-color 0.15s ease;
+  }
+
+  a:hover {
+    border-color: var(--color-line);
+  }
+
+  .title {
+    font-size: 21px;
+    font-weight: 600;
+  }
+
+  .text {
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--color-text-muted);
+  }
+
+  .more {
+    margin-top: 6px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+</style>

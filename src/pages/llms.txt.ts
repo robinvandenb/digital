@@ -1,8 +1,10 @@
 import type { APIRoute } from 'astro';
+import { getCollection } from 'astro:content';
 import { site, problems, capabilities, steps, faqs } from '../lib/content';
 
 // /llms.txt: a plain-text summary for AI assistants and AI search (https://llmstxt.org).
-export const GET: APIRoute = () => {
+export const GET: APIRoute = async () => {
+  const guides = (await getCollection('gidsen')).sort((a, b) => a.data.order - b.data.order);
   const body = `# ${site.name}
 
 > ${site.summary} ${site.pilot}.
@@ -39,6 +41,10 @@ ${faqs.map((f) => `### ${f.question}\n\n${f.answer}`).join('\n\n')}
 - [Startpagina](${site.url}/): wat Lade doet, hoe het werkt, en inschrijven voor de pilot
 - [Contact](${site.url}/contact): contactformulier
 - [Privacyverklaring](${site.url}/privacy): welke gegevens Lade verzamelt en waarom
+
+## Gidsen
+
+${guides.map((g) => `- [${g.data.heading}](${site.url}/gids/${g.id}): ${g.data.description}`).join('\n')}
 `;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

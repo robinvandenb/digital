@@ -4,7 +4,7 @@ interface Props {
   tone?: 'light' | 'dark';
   id: string;
   /** Stored with the sign-up so you can see which form it came from. */
-  source: 'hero' | 'slot';
+  source: 'hero' | 'slot' | 'gids';
 }
 
 const { tone = 'light', id, source } = Astro.props;

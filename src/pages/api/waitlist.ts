@@ -7,7 +7,7 @@ import { rejectBots } from '../../lib/protect';
 export const prerender = false;
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const SOURCES = new Set(['hero', 'slot']);
+const SOURCES = new Set(['hero', 'slot', 'gids']);
 
 export const POST: APIRoute = async ({ request }) => {
   const blocked = await rejectBots(request);

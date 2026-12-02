@@ -1,5 +1,11 @@
 ---
 import WaitlistForm from './WaitlistForm.astro';
+
+interface Props {
+  source?: 'slot' | 'gids';
+}
+
+const { source = 'slot' } = Astro.props;
 ---
 
 <section id="inschrijven" class="signup" aria-labelledby="signup-title">
@@ -8,7 +14,7 @@ import WaitlistForm from './WaitlistForm.astro';
       <h2 id="signup-title" class="display section-title">Schrijf je in voor de pilot</h2>
       <p>We nemen contact op zodra er een plek vrijkomt.</p>
     </div>
-    <WaitlistForm id="email-signup" tone="dark" source="slot" />
+    <WaitlistForm id="email-signup" tone="dark" source={source} />
   </div>
 </section>
 

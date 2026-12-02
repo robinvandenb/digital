@@ -78,6 +78,7 @@ Without the Baserow variables, the forms show an error ("Dat lukte niet…") and
 - **Head tags** (`src/layouts/BaseLayout.astro`): title, description, canonical URL, `hreflang`, Open Graph / Twitter cards with `/og.png`, icons, font preloads.
 - **Structured data** (`src/lib/schema.ts`): Organization, WebSite, Service, HowTo, FAQPage, WebPage/ContactPage and breadcrumbs as JSON-LD.
 - **Crawl files:** `/robots.txt` (everyone welcome incl. AI crawlers, `/api/` excluded), `/sitemap.xml` (add new pages to `src/pages/sitemap.xml.ts`), `/llms.txt` (plain-text summary for AI assistants).
+- **Guides** (`/gids`): one Markdown file per guide in `src/content/gidsen/` (frontmatter: title, description, heading, intro, label, order, dates, FAQ). New files appear automatically on `/gids`, in the sitemap, `llms.txt` and the "Lees ook" links, with Article, FAQPage and breadcrumb structured data.
 - **URLs:** no trailing slashes (`/privacy/` redirects to `/privacy`); unknown URLs get the static `404.html` without invoking the function.
 - **Speed:** CSS is inlined and the two main fonts are preloaded.
 

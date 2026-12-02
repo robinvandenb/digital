@@ -115,3 +115,57 @@ export function webPage({
 export function graph(...nodes: (Record<string, unknown> | Record<string, unknown>[])[]) {
   return { '@context': 'https://schema.org', '@graph': nodes.flat() };
 }
+
+export function breadcrumbs(items: { name: string; url: string }[]) {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: [{ name: site.name, url: `${site.url}/` }, ...items].map((item, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+}
+
+export function article({
+  url,
+  headline,
+  description,
+  published,
+  updated,
+}: {
+  url: string;
+  headline: string;
+  description: string;
+  published: Date;
+  updated: Date;
+}) {
+  return {
+    '@type': 'Article',
+    '@id': `${url}#article`,
+    headline,
+    description,
+    url,
+    mainEntityOfPage: { '@id': `${url}#webpage` },
+    inLanguage: site.locale,
+    datePublished: published.toISOString().slice(0, 10),
+    dateModified: updated.toISOString().slice(0, 10),
+    author: { '@id': `${site.url}/#organization` },
+    publisher: { '@id': `${site.url}/#organization` },
+    image: `${site.url}/og.png`,
+    about: { '@id': `${site.url}/#service` },
+  };
+}
+
+export function faqList(faq: { question: string; answer: string }[]) {
+  return {
+    '@type': 'FAQPage',
+    inLanguage: site.locale,
+    mainEntity: faq.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  };
+}
