@@ -9,7 +9,8 @@ export default defineConfig({
 
   // Pages are prerendered to static HTML; only routes that opt out (the form APIs in src/pages/api)
   // run as Vercel serverless functions.
-  adapter: vercel(),
+  // maxDuration caps how long (and so how expensively) a single request can run.
+  adapter: vercel({ maxDuration: 10 }),
 
   env: {
     schema: {

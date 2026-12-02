@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { BASEROW_WAITLIST_TABLE_ID } from 'astro:env/server';
 import { createRow, BaserowNotConfiguredError } from '../../lib/baserow';
 import { json, readJsonObject } from '../../lib/http';
+import { rejectBots } from '../../lib/protect';
 
 export const prerender = false;
 
@@ -9,6 +10,9 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const SOURCES = new Set(['hero', 'slot']);
 
 export const POST: APIRoute = async ({ request }) => {
+  const blocked = await rejectBots(request);
+  if (blocked) return blocked;
+
   const body = await readJsonObject(request);
   if (!body) return json({ error: 'invalid_request' }, 400);
 

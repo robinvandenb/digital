@@ -2,11 +2,15 @@ import type { APIRoute } from 'astro';
 import { BASEROW_SURVEY_TABLE_ID } from 'astro:env/server';
 import { createRow, BaserowNotConfiguredError } from '../../lib/baserow';
 import { json, readJsonObject } from '../../lib/http';
+import { rejectBots } from '../../lib/protect';
 import { surveyQuestions } from '../../lib/survey';
 
 export const prerender = false;
 
 export const POST: APIRoute = async ({ request }) => {
+  const blocked = await rejectBots(request);
+  if (blocked) return blocked;
+
   const body = await readJsonObject(request);
   if (!body) return json({ error: 'invalid_request' }, 400);
 

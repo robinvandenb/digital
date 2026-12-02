@@ -57,7 +57,19 @@ Set these environment variables in Vercel (Project → Settings → Environment 
 | `BASEROW_SURVEY_TABLE_ID`   | `1358344`                                                 |
 | `BASEROW_API_URL`           | Optional, defaults to `https://api.baserow.io`            |
 
-Without them, the forms show an error ("Dat lukte niet…") and keep what the visitor typed; nothing is lost silently.
+### Bot and abuse protection
+
+Layered so that cheap checks run first and blocked traffic costs as little as possible:
+
+1. **Vercel Firewall (edge, before the function runs, so blocked requests aren't billed as invocations).** Project → Firewall → Rules:
+   - *Forms: only POST*: deny requests to `/api/*` whose method isn't `POST`.
+   - *Forms: require BotID header*: deny `/api/*` requests without the `x-is-human` header that the BotID script adds.
+   - *Forms: rate limit*: max 5 requests per minute per IP on `/api/waitlist` and `/api/survey`.
+2. **Vercel BotID (in the function).** `src/scripts/forms.ts` loads the invisible BotID check in the browser; `rejectBots()` in `src/lib/protect.ts` rejects bots with a 403 before the body is read or Baserow is called. In local development BotID always answers "human".
+3. **Honeypot and validation.** A hidden `website` field that only bots fill in, plus strict validation of every field.
+4. **`maxDuration: 10`** on the function, so no single request can run (and bill) long.
+
+Without the Baserow variables, the forms show an error ("Dat lukte niet…") and keep what the visitor typed; nothing is lost silently.
 
 ## Deployment
 

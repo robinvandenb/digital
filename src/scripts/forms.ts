@@ -2,6 +2,12 @@
  * Client-side handling for the waitlist forms and the survey.
  * Entries are posted to the site's own API routes (src/pages/api), which store them in Baserow.
  */
+import { initBotId } from 'botid/client/core';
+import { PROTECTED_ROUTES } from '../lib/protect-routes';
+
+// Vercel BotID: an invisible check that attaches a proof-of-browser to the protected fetch calls below.
+initBotId({ protect: [...PROTECTED_ROUTES] });
+
 async function post(path: string, payload: Record<string, unknown>) {
   const response = await fetch(path, {
     method: 'POST',
