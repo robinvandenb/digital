@@ -6,14 +6,14 @@ intro: 'Een werkbon is vaak het enige bewijs van wat er op een werf gebeurd is: 
 label: 'Werkbonnen digitaliseren'
 order: 2
 published: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-03
 faq:
   - question: 'Kan ik handgeschreven werkbonnen laten digitaliseren?'
     answer: 'Ja. Lade neemt ook handgeschreven werk- en leveringsbonnen mee. Je techniekers kunnen gewoon op papier blijven werken.'
   - question: 'Moeten mijn techniekers een app leren?'
     answer: 'Niet met Lade. Je geeft de werkbonnen door op de manier die jou het minst tijd kost, en wij ordenen ze. Er is geen nieuwe software om te leren.'
   - question: 'Hoe lang moet ik werkbonnen bijhouden?'
-    answer: 'Werkbonnen die een factuur staven, bewaar je best even lang als die factuur. In België is dat voor boekhoudkundige stukken meestal tien jaar. Vraag je boekhouder wat voor jouw bedrijf geldt.'
+    answer: 'Werkbonnen die een factuur staven, bewaar je best even lang als die factuur. Bewijsstukken van je boekhouding moet je in België minstens zeven jaar bijhouden. Vraag je boekhouder wat voor jouw bedrijf geldt.'
 ---
 
 ## Waarom papieren werkbonnen geld kosten
@@ -65,3 +65,9 @@ Je team blijft werken zoals het gewend is, en iemand anders zet de bonnen om in 
 - **Vergelijk wekelijks met de facturatie.** Een bon zonder factuur is geld dat je laat liggen.
 
 Meer over het bredere plaatje lees je in [papierloos werken als KMO](/gids/papierloos-werken).
+
+## Bronnen
+
+- Accountable: [Boekhouding eenmanszaak: zo doe je het zelf!](https://www.accountable.eu/nl-be/blog/boekhouding-eenmanszaak/) (bewaartermijn van bewijsstukken)
+
+Deze gids is algemene informatie, geen fiscaal of juridisch advies. Vraag je boekhouder wat voor jouw situatie geldt.

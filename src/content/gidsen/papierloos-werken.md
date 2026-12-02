@@ -6,12 +6,12 @@ intro: 'Papierloos werken klinkt als een groot project: software kiezen, alles i
 label: 'Papierloos werken'
 order: 1
 published: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-03
 faq:
   - question: 'Moet ik al mijn oude papieren inscannen?'
     answer: 'Nee. Begin bij wat je vaak nodig hebt, zoals lopende offertes, werkbonnen en klantafspraken. Het oude archief kan later, of hoeft soms helemaal niet: wat je wettelijk moet bewaren, mag vaak gewoon in de kast blijven tot de bewaartermijn voorbij is.'
   - question: 'Hoe lang moet ik facturen en boekhoudkundige stukken bewaren?'
-    answer: 'In België geldt voor boekhoudkundige stukken, waaronder facturen, meestal een bewaartermijn van tien jaar. Je boekhouder kan bevestigen wat precies voor jouw bedrijf geldt.'
+    answer: 'Bewijsstukken van je boekhouding, zoals facturen, moet je in België minstens zeven jaar bijhouden. Voor sommige stukken geldt een langere termijn, dus vraag je boekhouder wat precies voor jouw bedrijf geldt.'
   - question: 'Heb ik daarvoor nieuwe software nodig?'
     answer: 'Niet per se. Met een scan-app en een gedeelde map kom je al ver als je weinig papier hebt. Heb je veel papier, handgeschreven documenten of gewoon geen tijd, dan kan je het laten doen. Met Lade hoef je geen nieuwe software te leren.'
 ---
@@ -51,7 +51,7 @@ Digitaal zoeken werkt alleen als alles op dezelfde manier staat. Spreek af:
 
 ## Stap 4: stop nieuw papier aan de bron
 
-Het archief inhalen heeft weinig zin als er elke dag nieuw papier bijkomt. Neem een foto van een werkbon op de dag zelf, vraag leveranciers om facturen digitaal te sturen, en bewaar mails met afspraken op dezelfde vaste plek. Sinds 1 januari 2026 komen facturen tussen Belgische bedrijven sowieso elektronisch binnen via Peppol.
+Het archief inhalen heeft weinig zin als er elke dag nieuw papier bijkomt. Neem een foto van een werkbon op de dag zelf, vraag leveranciers om facturen digitaal te sturen, en bewaar mails met afspraken op dezelfde vaste plek. Sinds 1 januari 2026 komen facturen tussen Belgische bedrijven sowieso als e-factuur binnen via Peppol. Hoe dat precies zit, lees je in [offertes en facturen digitaliseren](/gids/offertes-en-facturen-digitaliseren).
 
 ## Stap 5: leg ook vast wat nergens staat
 
@@ -62,3 +62,10 @@ Het meest kwetsbare deel van je bedrijfsinformatie staat op geen enkel papier: h
 Heb je weinig papier en een paar rustige namiddagen, dan lukt het zelf met een scan-app en een gedeelde map. Heb je veel papier, handgeschreven documenten, of gewoon geen tijd naast je eigenlijke werk, dan is laten doen realistischer.
 
 Voor dat tweede geval bouwen we Lade. Jij geeft door wat je hebt, op de manier die jou het minst tijd kost. Wij ordenen het: alles krijgt een vaste plek, dubbels gaan eruit, en waar iets ontbreekt, vragen we het na. Daarna vind je alles terug op één plek, doorzoekbaar en bruikbaar in de tools waar je al mee werkt. Je hoeft er geen nieuwe software voor te leren, je data blijft in Europa en je kan alles altijd meenemen.
+
+## Bronnen
+
+- Accountable: [Boekhouding eenmanszaak: zo doe je het zelf!](https://www.accountable.eu/nl-be/blog/boekhouding-eenmanszaak/) (bewaartermijn van bewijsstukken)
+- die van de boekhouding: [Peppol wordt verplicht vanaf 2026. Wat houdt dat in?](https://www.dievandeboekhouding.be/blog/peppol-verplicht-2026)
+
+Deze gids is algemene informatie, geen fiscaal of juridisch advies. Vraag je boekhouder wat voor jouw situatie geldt.
