@@ -8,6 +8,10 @@
     <strong>Mogen we anoniem meten hoe de site gebruikt wordt?</strong>
     Zonder cookies, en nooit wat je invult. <a href="/privacy">Meer in onze privacyverklaring</a>.
   </p>
+  <p class="consent__gpc" data-consent-gpc hidden>
+    Je browser vraagt om niet gemeten te worden (Global Privacy Control). Daarom meten we niets, tenzij je
+    hieronder zelf voor “Ja, prima” kiest.
+  </p>
   <div class="consent__actions">
     <button class="btn btn--navy" type="button" data-consent="granted">Ja, prima</button>
     <button class="btn consent__deny" type="button" data-consent="denied">Liever niet</button>
@@ -54,6 +58,19 @@
   .consent__text a {
     color: var(--color-text-muted);
     text-underline-offset: 3px;
+  }
+
+  .consent__gpc {
+    padding: 10px 12px;
+    background: var(--color-paper);
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--color-text-muted);
+  }
+
+  .consent__gpc[hidden] {
+    display: none;
   }
 
   .consent__actions {

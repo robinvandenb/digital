@@ -1,9 +1,11 @@
-import { getConsent, setConsent, type Consent } from './consent';
+import { getConsent, hasGpc, setConsent, type Consent } from './consent';
 
 const banner = document.querySelector<HTMLElement>('[data-consent-banner]');
 
 function open() {
   if (!banner) return;
+  const gpcNote = banner.querySelector<HTMLElement>('[data-consent-gpc]');
+  if (gpcNote) gpcNote.hidden = !hasGpc();
   banner.hidden = false;
 }
 
@@ -12,7 +14,7 @@ function close() {
 }
 
 if (banner) {
-  // Ask only when there is no choice yet (GPC counts as a choice: "Liever niet").
+  // Ask whenever there is no stored choice yet, also when the browser sends GPC.
   if (getConsent() === null) open();
 
   banner.addEventListener('click', (event) => {

@@ -74,7 +74,7 @@ Without the Baserow variables, the forms show an error ("Dat lukte niet…") and
 
 ## Consent and measurement
 
-Measurement is opt-in. `src/components/ConsentBanner.astro` asks once ("Ja, prima" / "Liever niet"); the choice is stored in `localStorage` under `lade-consent` (no cookies). Browsers sending Global Privacy Control count as "Liever niet". "Privacyvoorkeuren" in the footer (and on `/privacy`) reopens the banner.
+Measurement is opt-in. `src/components/ConsentBanner.astro` asks once ("Ja, prima" / "Liever niet"); the choice is stored in `localStorage` under `lade-consent` (no cookies). Browsers sending Global Privacy Control see the banner with an extra note; nothing is measured until they choose, and an explicit "Ja" overrides the signal. "Privacyvoorkeuren" in the footer (and on `/privacy`) reopens the banner.
 
 Only after "Ja" does `src/scripts/consent.ts` load Vercel Web Analytics (page views and the custom events below) and Speed Insights (Core Web Vitals: LCP, INP, CLS, FCP, TTFB). Withdrawing consent stops sending immediately through `beforeSend`. To ask everyone again (e.g. after adding a new kind of measurement), bump `VERSION` in `consent.ts`. BotID is security, not measurement, and always runs.
 

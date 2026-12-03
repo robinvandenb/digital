@@ -4,7 +4,8 @@
  * - Nothing is loaded or sent until the visitor chooses "Ja".
  * - The choice is kept in localStorage (no cookies). If storage is unavailable, the choice
  *   only lasts for the current page.
- * - Browsers sending Global Privacy Control are treated as "Nee" without asking.
+ * - Browsers sending Global Privacy Control see the banner too, with a note; until they choose,
+ *   nothing is measured (as for everyone). An explicit "Ja" overrides the browser signal.
  * - Withdrawing consent stops sending immediately, also on the current page (beforeSend).
  */
 import { inject, pageview } from '@vercel/analytics';
@@ -24,9 +25,13 @@ declare global {
   }
 }
 
+/** True when the browser sends a Global Privacy Control signal. */
+export function hasGpc(): boolean {
+  return typeof navigator !== 'undefined' && navigator.globalPrivacyControl === true;
+}
+
 export function getConsent(): Consent | null {
   if (typeof window === 'undefined') return null;
-  if (navigator.globalPrivacyControl) return 'denied';
   try {
     const raw = localStorage.getItem(KEY);
     if (raw) {
