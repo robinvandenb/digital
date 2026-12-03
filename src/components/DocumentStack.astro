@@ -40,7 +40,7 @@ const lines = [
           parties.map((party) => (
             <div class="party">
               <p class="eyebrow">{party.label}</p>
-              <img class="party__avatar" src={party.avatar} width="40" height="40" alt="" />
+              <img class="party__avatar" src={party.avatar} width="40" height="40" alt={`Avatar ${party.name}`} />
               <p class="party__name display">{party.name}</p>
               <p class="party__email">{party.email}</p>
               <p class="party__address">{party.address}</p>
@@ -69,7 +69,7 @@ const lines = [
     </div>
 
     <div class="status">
-      <img src="/images/status-dot.svg" width="8" height="8" alt="" />
+      <img src="/images/status-dot.svg" width="8" height="8" alt="Statusbolletje" />
       <span>Geordend onder Offertes</span>
     </div>
   </div>
