@@ -12,7 +12,7 @@ const guides = (await getCollection('gidsen')).sort((a, b) => a.data.order - b.d
   intro="Praktische uitleg voor KMO’s die minder op papier en minder in één hoofd willen werken. Geen jargon, wel concrete stappen."
   pageType="CollectionPage"
 >
-  <ul class="list">
+  <ul class="list" data-track-area="overview">
     {
       guides.map((g) => (
         <li>

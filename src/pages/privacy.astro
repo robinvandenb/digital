@@ -1,7 +1,7 @@
 ---
 import TextPage from '../layouts/TextPage.astro';
 
-const updated = '2 december 2026';
+const updated = '3 december 2026';
 ---
 
 <TextPage
@@ -10,7 +10,7 @@ const updated = '2 december 2026';
   heading="Privacy"
   intro="Kort en duidelijk: welke gegevens we via deze website verzamelen, waarom, en wat je ermee kan doen."
 >
-  <div class="prose">
+  <div class="prose" data-track-area="privacy">
     <h2>Wie we zijn</h2>
     <p>
       Lade, gevestigd in Gent, is verantwoordelijk voor de gegevens die je via deze website doorgeeft.
@@ -33,7 +33,8 @@ const updated = '2 december 2026';
       </li>
       <li>
         <strong>Websitebezoek.</strong> We meten bezoekcijfers met Vercel Web Analytics: anoniem, samengevat en
-        zonder cookies. Om spam en misbruik van de formulieren te weren, controleert Vercel BotID bij het
+        zonder cookies. We tellen ook op welke knoppen en links bezoekers klikken en of een formulier
+        verstuurd werd, maar nooit wat je invult. Om spam en misbruik van de formulieren te weren, controleert Vercel BotID bij het
         versturen technische kenmerken van je browser. Dat doen we op basis van ons gerechtvaardigd belang
         om de website veilig te houden.
       </li>

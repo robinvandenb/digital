@@ -72,6 +72,24 @@ Layered so that cheap checks run first and blocked traffic costs as little as po
 
 Without the Baserow variables, the forms show an error ("Dat lukte niet…") and keep what the visitor typed; nothing is lost silently.
 
+## Analytics events
+
+Vercel Web Analytics (Pro) records these custom events via `src/scripts/analytics.ts`. They never contain what a visitor typed; Vercel adds the page itself. Max 2 properties per event.
+
+| Event | Fired when | Properties |
+| --- | --- | --- |
+| `CTA Click` | an element with `data-track="CTA Click"` is clicked (header "Schrijf je in") | `label`, `area` |
+| `Navigation Click` | any other internal link | `target` (page or section), `area` |
+| `Guide Click` | any link to `/gids/<slug>` | `guide`, `area` |
+| `Outbound Click` | any link to another site | `host`, `area` |
+| `Form Start` | first focus or change in a form | `form` (waitlist, survey, contact), `source` |
+| `Waitlist Signup` | waitlist saved | `source` (hero, slot, gids) |
+| `Survey Submitted` | survey saved | `grootte`, `eerst` |
+| `Contact Submitted` | contact message saved | none |
+| `Form Error` | validation or server error | `form`, `reason` (validation, server) |
+
+`area` comes from the nearest `data-track-area` attribute (header, footer, breadcrumb, guide, lees-ook, overview, privacy, 404; otherwise `content`). To track a new button, add `data-track="Event Name"` and optionally `data-track-label`.
+
 ## SEO and AI search (GEO)
 
 - **Copy in one place:** `src/lib/content.ts` holds the FAQ, steps, capabilities and key facts used by the page, the structured data and `/llms.txt`. Change text there.

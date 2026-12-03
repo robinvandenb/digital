@@ -4,6 +4,7 @@
  */
 import { initBotId } from 'botid/client/core';
 import { PROTECTED_ROUTES } from '../lib/protect-routes';
+import { track } from './analytics';
 
 // Vercel BotID: an invisible check that attaches a proof-of-browser to the protected fetch calls below.
 initBotId({ protect: [...PROTECTED_ROUTES] });
@@ -28,7 +29,23 @@ function honeypot(form: HTMLFormElement) {
 
 const FAILED = 'Dat lukte niet. Probeer het later nog eens.';
 
+/** Sends "Form Start" once, on the first focus or change inside a form. */
+function trackStart(form: HTMLFormElement, name: string, source: string | null = null) {
+  const start = () => {
+    track('Form Start', { form: name, source });
+    form.removeEventListener('focusin', start);
+    form.removeEventListener('change', start);
+  };
+  form.addEventListener('focusin', start);
+  form.addEventListener('change', start);
+}
+
+function trackError(name: string, reason: 'validation' | 'server') {
+  track('Form Error', { form: name, reason });
+}
+
 for (const form of document.querySelectorAll<HTMLFormElement>('[data-waitlist-form]')) {
+  trackStart(form, 'waitlist', form.dataset.source ?? null);
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const input = form.querySelector<HTMLInputElement>('input[type="email"]');
@@ -39,6 +56,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-waitlist-fo
     if (!email || !input.checkValidity()) {
       input.setAttribute('aria-invalid', 'true');
       setStatus(form, 'Vul een geldig e-mailadres in, bijvoorbeeld naam@bedrijf.be.');
+      trackError('waitlist', 'validation');
       input.focus();
       return;
     }
@@ -50,8 +68,10 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-waitlist-fo
       await post('/api/waitlist', { email, source: form.dataset.source, website: honeypot(form) });
       form.reset();
       setStatus(form, 'Bedankt! We laten van ons horen zodra er een plek vrijkomt.');
+      track('Waitlist Signup', { source: form.dataset.source ?? null });
     } catch {
       setStatus(form, FAILED);
+      trackError('waitlist', 'server');
     } finally {
       if (button) button.disabled = false;
     }
@@ -59,6 +79,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-waitlist-fo
 }
 
 for (const form of document.querySelectorAll<HTMLFormElement>('[data-survey-form]')) {
+  trackStart(form, 'survey');
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const data = new FormData(form);
@@ -70,6 +91,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-survey-form
 
     if (!answers.bron.length && !answers.grootte && !answers.eerst) {
       setStatus(form, 'Kies bij minstens één vraag een antwoord.');
+      trackError('survey', 'validation');
       return;
     }
 
@@ -80,8 +102,14 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-survey-form
       await post('/api/survey', { ...answers, website: honeypot(form) });
       form.reset();
       setStatus(form, 'Bedankt voor je antwoorden!');
+      // Only the predefined options of the two single-choice questions (2-property limit).
+      track('Survey Submitted', {
+        grootte: typeof answers.grootte === 'string' ? answers.grootte : 'geen antwoord',
+        eerst: typeof answers.eerst === 'string' ? answers.eerst : 'geen antwoord',
+      });
     } catch {
       setStatus(form, FAILED);
+      trackError('survey', 'server');
     } finally {
       if (button) button.disabled = false;
     }
@@ -89,6 +117,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-survey-form
 }
 
 for (const form of document.querySelectorAll<HTMLFormElement>('[data-contact-form]')) {
+  trackStart(form, 'contact');
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const fields = ['name', 'email', 'message'].map(
@@ -104,6 +133,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-contact-for
     }
     if (firstInvalid) {
       setStatus(form, 'Vul je naam, een geldig e-mailadres en een bericht van minstens 10 tekens in.');
+      trackError('contact', 'validation');
       firstInvalid.focus();
       return;
     }
@@ -122,8 +152,10 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-contact-for
       });
       form.reset();
       setStatus(form, 'Bedankt voor je bericht! We antwoorden zo snel mogelijk.');
+      track('Contact Submitted');
     } catch {
       setStatus(form, FAILED);
+      trackError('contact', 'server');
     } finally {
       if (button) button.disabled = false;
     }

@@ -73,5 +73,8 @@ const ogImage = new URL('/og.png', site.url).href;
   <body>
     <slot />
     <Analytics />
+    <script>
+      import '../scripts/analytics';
+    </script>
   </body>
 </html>

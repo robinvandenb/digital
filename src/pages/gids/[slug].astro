@@ -44,7 +44,7 @@ const jsonLd = graph(
   <Header />
   <main>
     <article class="guide container">
-      <nav class="crumbs" aria-label="Kruimelpad">
+      <nav class="crumbs" aria-label="Kruimelpad" data-track-area="breadcrumb">
         <a href="/">Lade</a><span aria-hidden="true">/</span><a href="/gids">Gidsen</a><span aria-hidden="true">/</span
         ><span aria-current="page">{data.label}</span>
       </nav>
@@ -52,7 +52,7 @@ const jsonLd = graph(
       <p class="intro">{data.intro}</p>
       <p class="meta">Bijgewerkt op <time datetime={data.updated.toISOString().slice(0, 10)}>{dateLabel}</time></p>
 
-      <div class="prose body">
+      <div class="prose body" data-track-area="guide">
         <Content />
       </div>
 
@@ -73,7 +73,7 @@ const jsonLd = graph(
       }
     </article>
 
-    <aside class="related container" aria-labelledby="related-title">
+    <aside class="related container" aria-labelledby="related-title" data-track-area="lees-ook">
       <h2 id="related-title" class="display">Lees ook</h2>
       <ul>
         {
