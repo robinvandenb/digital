@@ -32,12 +32,18 @@ const updated = '3 december 2026';
         je te kunnen antwoorden.
       </li>
       <li>
-        <strong>Websitebezoek.</strong> We meten bezoekcijfers met Vercel Web Analytics: anoniem, samengevat en
-        zonder cookies. We tellen ook op welke knoppen en links bezoekers klikken en of een formulier
-        verstuurd werd, maar nooit wat je invult. Met Vercel Speed Insights meten we
-        daarnaast anoniem hoe snel de pagina’s laden. Om spam en misbruik van de formulieren te weren, controleert Vercel BotID bij het
-        versturen technische kenmerken van je browser. Dat doen we op basis van ons gerechtvaardigd belang
-        om de website veilig te houden.
+        <strong>Websitebezoek.</strong> Alleen als je daar toestemming voor geeft, meten we met Vercel Web
+        Analytics anoniem en samengevat hoe de site gebruikt wordt: bezoekcijfers, op welke knoppen en links
+        bezoekers klikken en of een formulier verstuurd werd, maar nooit wat je invult. Met Vercel Speed
+        Insights meten we dan ook hoe snel de pagina’s laden. We gebruiken daarvoor geen cookies; je keuze
+        bewaren we alleen in je eigen browser. Je kan ze altijd aanpassen via
+        <button class="inline-link" type="button" data-consent-open>Privacyvoorkeuren</button> onderaan elke
+        pagina. Stuurt je browser een Global Privacy Control-signaal, dan meten we niets.
+      </li>
+      <li>
+        <strong>Beveiliging.</strong> Om spam en misbruik van de formulieren te weren, controleert Vercel BotID
+        bij het versturen technische kenmerken van je browser. Dat doen we op basis van ons gerechtvaardigd
+        belang om de website veilig te houden.
       </li>
     </ul>
 
@@ -74,6 +80,17 @@ const updated = '3 december 2026';
   .prose h2 {
     margin-top: 40px;
     font-size: 21px;
+  }
+
+  .inline-link {
+    padding: 0;
+    background: none;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
   }
 
   .updated {

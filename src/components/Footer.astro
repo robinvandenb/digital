@@ -20,6 +20,7 @@ const year = new Date().getFullYear();
         </li>
       ))
     }
+    <li><button class="link" type="button" data-consent-open>Privacyvoorkeuren</button></li>
   </ul>
 </footer>
 
@@ -38,13 +39,24 @@ const year = new Date().getFullYear();
 
   ul {
     display: flex;
-    gap: 28px;
+    flex-wrap: wrap;
+    gap: 10px 28px;
   }
 
   a {
     text-decoration: none;
   }
 
+  .link {
+    padding: 0;
+    background: none;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .link:hover,
   a:hover {
     text-decoration: underline;
     text-underline-offset: 3px;

@@ -72,13 +72,15 @@ Layered so that cheap checks run first and blocked traffic costs as little as po
 
 Without the Baserow variables, the forms show an error ("Dat lukte niet…") and keep what the visitor typed; nothing is lost silently.
 
-## Speed Insights
+## Consent and measurement
 
-`<SpeedInsights />` in `src/layouts/BaseLayout.astro` reports Core Web Vitals (LCP, INP, CLS, FCP, TTFB) from real visitors to Vercel Speed Insights. Data only arrives once Speed Insights is enabled in the Vercel project (Speed Insights tab).
+Measurement is opt-in. `src/components/ConsentBanner.astro` asks once ("Ja, prima" / "Liever niet"); the choice is stored in `localStorage` under `lade-consent` (no cookies). Browsers sending Global Privacy Control count as "Liever niet". "Privacyvoorkeuren" in the footer (and on `/privacy`) reopens the banner.
+
+Only after "Ja" does `src/scripts/consent.ts` load Vercel Web Analytics (page views and the custom events below) and Speed Insights (Core Web Vitals: LCP, INP, CLS, FCP, TTFB). Withdrawing consent stops sending immediately through `beforeSend`. To ask everyone again (e.g. after adding a new kind of measurement), bump `VERSION` in `consent.ts`. BotID is security, not measurement, and always runs.
 
 ## Analytics events
 
-Vercel Web Analytics (Pro) records these custom events via `src/scripts/analytics.ts`. They never contain what a visitor typed; Vercel adds the page itself. Max 2 properties per event.
+With consent, Vercel Web Analytics (Pro) records these custom events via `src/scripts/analytics.ts`. They never contain what a visitor typed; Vercel adds the page itself. Max 2 properties per event.
 
 | Event | Fired when | Properties |
 | --- | --- | --- |

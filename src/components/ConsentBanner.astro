@@ -1,0 +1,103 @@
+---
+// Cookie-free consent banner. Hidden by default; src/scripts/consent-banner.ts shows it
+// only when no choice is stored, so returning visitors and no-JS visitors never see it.
+---
+
+<section class="consent" role="region" aria-label="Privacykeuze" data-consent-banner hidden>
+  <p class="consent__text">
+    <strong>Mogen we anoniem meten hoe de site gebruikt wordt?</strong>
+    Zonder cookies, en nooit wat je invult. <a href="/privacy">Meer in onze privacyverklaring</a>.
+  </p>
+  <div class="consent__actions">
+    <button class="btn btn--navy" type="button" data-consent="granted">Ja, prima</button>
+    <button class="btn consent__deny" type="button" data-consent="denied">Liever niet</button>
+  </div>
+</section>
+
+<script>
+  import '../scripts/consent-banner';
+</script>
+
+<style>
+  .consent {
+    position: fixed;
+    z-index: 50;
+    left: 24px;
+    bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: min(440px, calc(100vw - 48px));
+    padding: 20px 20px 20px 22px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line-soft);
+    border-radius: 16px;
+    box-shadow: 0 16px 40px -12px rgba(17, 24, 68, 0.18);
+    color: var(--color-navy);
+  }
+
+  .consent[hidden] {
+    display: none;
+  }
+
+  .consent__text {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .consent__text strong {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+
+  .consent__text a {
+    color: var(--color-text-muted);
+    text-underline-offset: 3px;
+  }
+
+  .consent__actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .consent .btn {
+    padding: 12px 18px;
+    font-size: 14px;
+  }
+
+  .consent__deny {
+    background: transparent;
+    border: 1px solid var(--color-line);
+    color: var(--color-navy);
+  }
+
+  .consent__deny:hover {
+    background: var(--color-paper);
+  }
+
+  @media (max-width: 480px) {
+    .consent {
+      left: 16px;
+      bottom: 16px;
+      width: calc(100vw - 32px);
+    }
+
+    .consent__actions .btn {
+      flex: 1 1 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .consent:not([hidden]) {
+      animation: consent-in 0.25s ease-out;
+    }
+
+    @keyframes consent-in {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+    }
+  }
+</style>
