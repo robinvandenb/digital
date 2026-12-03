@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { BASEROW_WAITLIST_TABLE_ID } from 'astro:env/server';
-import { createRow, BaserowNotConfiguredError } from '../../lib/baserow';
+import { saveSubmission } from '../../lib/save';
 import { json, readJsonObject } from '../../lib/http';
 import { rejectBots } from '../../lib/protect';
 
@@ -24,16 +24,10 @@ export const POST: APIRoute = async ({ request }) => {
 
   const source = typeof body.source === 'string' && SOURCES.has(body.source) ? body.source : 'onbekend';
 
-  try {
-    await createRow(BASEROW_WAITLIST_TABLE_ID, {
-      'E-mail': email,
-      Bron: source,
-      'Ingeschreven op': new Date().toISOString(),
-    });
-    return json({ ok: true });
-  } catch (error) {
-    console.error('[api/waitlist]', error);
-    const status = error instanceof BaserowNotConfiguredError ? 503 : 502;
-    return json({ error: 'not_saved' }, status);
-  }
+  return saveSubmission({
+    form: 'waitlist',
+    table: 'Wachtlijst',
+    tableId: BASEROW_WAITLIST_TABLE_ID,
+    fields: { 'E-mail': email, Bron: source, 'Ingeschreven op': new Date().toISOString() },
+  });
 };

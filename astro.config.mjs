@@ -26,6 +26,13 @@ export default defineConfig({
       BASEROW_WAITLIST_TABLE_ID: envField.number({ context: 'server', access: 'secret', optional: true }),
       BASEROW_SURVEY_TABLE_ID: envField.number({ context: 'server', access: 'secret', optional: true }),
       BASEROW_CONTACT_TABLE_ID: envField.number({ context: 'server', access: 'secret', optional: true }),
+      // Failure alerts (src/lib/alert.ts): any SMTP server, e.g. the mailbox of the alert address.
+      ALERT_SMTP_HOST: envField.string({ context: 'server', access: 'secret', optional: true }),
+      ALERT_SMTP_PORT: envField.number({ context: 'server', access: 'secret', default: 587 }),
+      ALERT_SMTP_USER: envField.string({ context: 'server', access: 'secret', optional: true }),
+      ALERT_SMTP_PASS: envField.string({ context: 'server', access: 'secret', optional: true }),
+      ALERT_EMAIL_TO: envField.string({ context: 'server', access: 'secret', optional: true }),
+      ALERT_EMAIL_FROM: envField.string({ context: 'server', access: 'secret', optional: true }),
     },
   },
 });

@@ -3,12 +3,45 @@
   "framework": "astro",
   "installCommand": "npm ci",
   "buildCommand": "npm run build",
-  "regions": ["fra1"],
+  "regions": [
+    "fra1"
+  ],
   "routes": [
     {
+      "src": "/(.*)",
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()",
+        "X-Frame-Options": "DENY",
+        "Cross-Origin-Opener-Policy": "same-origin"
+      },
+      "continue": true
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "lade.be"
+        }
+      ],
+      "headers": {
+        "Content-Security-Policy-Report-Only": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+      },
+      "continue": true
+    },
+    {
       "src": "/api/(.*)",
-      "missing": [{ "type": "header", "key": "x-is-human" }],
-      "mitigate": { "action": "deny" }
+      "missing": [
+        {
+          "type": "header",
+          "key": "x-is-human"
+        }
+      ],
+      "mitigate": {
+        "action": "deny"
+      }
     }
   ]
 }

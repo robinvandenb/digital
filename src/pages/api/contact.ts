@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { BASEROW_CONTACT_TABLE_ID } from 'astro:env/server';
-import { createRow, BaserowNotConfiguredError } from '../../lib/baserow';
+import { saveSubmission } from '../../lib/save';
 import { json, readJsonObject } from '../../lib/http';
 import { rejectBots } from '../../lib/protect';
 
@@ -31,18 +31,10 @@ export const POST: APIRoute = async ({ request }) => {
   if (!EMAIL_PATTERN.test(email)) return json({ error: 'invalid_email' }, 422);
   if (message.length < 10) return json({ error: 'invalid_message' }, 422);
 
-  try {
-    await createRow(BASEROW_CONTACT_TABLE_ID, {
-      Naam: name,
-      'E-mail': email,
-      Bedrijf: company,
-      Bericht: message,
-      'Verstuurd op': new Date().toISOString(),
-    });
-    return json({ ok: true });
-  } catch (error) {
-    console.error('[api/contact]', error);
-    const status = error instanceof BaserowNotConfiguredError ? 503 : 502;
-    return json({ error: 'not_saved' }, status);
-  }
+  return saveSubmission({
+    form: 'contact',
+    table: 'Contact',
+    tableId: BASEROW_CONTACT_TABLE_ID,
+    fields: { Naam: name, 'E-mail': email, Bedrijf: company, Bericht: message, 'Verstuurd op': new Date().toISOString() },
+  });
 };

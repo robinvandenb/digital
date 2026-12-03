@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { BASEROW_SURVEY_TABLE_ID } from 'astro:env/server';
-import { createRow, BaserowNotConfiguredError } from '../../lib/baserow';
+import { saveSubmission } from '../../lib/save';
 import { json, readJsonObject } from '../../lib/http';
 import { rejectBots } from '../../lib/protect';
 import { surveyQuestions } from '../../lib/survey';
@@ -31,12 +31,10 @@ export const POST: APIRoute = async ({ request }) => {
 
   if (answered === 0) return json({ error: 'no_answers' }, 422);
 
-  try {
-    await createRow(BASEROW_SURVEY_TABLE_ID, { ...row, 'Ingevuld op': new Date().toISOString() });
-    return json({ ok: true });
-  } catch (error) {
-    console.error('[api/survey]', error);
-    const status = error instanceof BaserowNotConfiguredError ? 503 : 502;
-    return json({ error: 'not_saved' }, status);
-  }
+  return saveSubmission({
+    form: 'survey',
+    table: 'Enquête',
+    tableId: BASEROW_SURVEY_TABLE_ID,
+    fields: { ...row, 'Ingevuld op': new Date().toISOString() },
+  });
 };
