@@ -72,6 +72,10 @@ Layered so that cheap checks run first and blocked traffic costs as little as po
 
 Without the Baserow variables, the forms show an error ("Dat lukte niet…") and keep what the visitor typed; nothing is lost silently.
 
+## Speed Insights
+
+`<SpeedInsights />` in `src/layouts/BaseLayout.astro` reports Core Web Vitals (LCP, INP, CLS, FCP, TTFB) from real visitors to Vercel Speed Insights. Data only arrives once Speed Insights is enabled in the Vercel project (Speed Insights tab).
+
 ## Analytics events
 
 Vercel Web Analytics (Pro) records these custom events via `src/scripts/analytics.ts`. They never contain what a visitor typed; Vercel adds the page itself. Max 2 properties per event.
