@@ -33,7 +33,6 @@ export const POST: APIRoute = async ({ request }) => {
 
   return saveSubmission({
     form: 'contact',
-    table: 'Contact',
     tableId: BASEROW_CONTACT_TABLE_ID,
     fields: { Naam: name, 'E-mail': email, Bedrijf: company, Bericht: message, 'Verstuurd op': new Date().toISOString() },
   });

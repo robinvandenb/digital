@@ -33,7 +33,6 @@ export const POST: APIRoute = async ({ request }) => {
 
   return saveSubmission({
     form: 'survey',
-    table: 'Enquête',
     tableId: BASEROW_SURVEY_TABLE_ID,
     fields: { ...row, 'Ingevuld op': new Date().toISOString() },
   });

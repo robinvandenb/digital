@@ -59,19 +59,9 @@ Set these environment variables in Vercel (Project → Settings → Environment 
 | `BASEROW_CONTACT_TABLE_ID`  | `1358387`                                                 |
 | `BASEROW_API_URL`           | Optional, defaults to `https://api.baserow.io`            |
 
-### Failure alerts
+### Notifications
 
-If a submission can't be stored in Baserow (token expired, table ID wrong, Baserow down), `src/lib/save.ts` emails it to the owner via SMTP (`src/lib/alert.ts`), including the error and the full submission, so nothing is lost; the visitor then still sees a success message. Only if that email also fails does the visitor see "Dat lukte niet…". Configure in Vercel (all secret except the port):
-
-| Variable | Example |
-| --- | --- |
-| `ALERT_SMTP_HOST` | SMTP server of the sending mailbox |
-| `ALERT_SMTP_PORT` | `587` (STARTTLS, default) or `465` (TLS) |
-| `ALERT_SMTP_USER` / `ALERT_SMTP_PASS` | SMTP login (use an app password) |
-| `ALERT_EMAIL_TO` | where alerts go |
-| `ALERT_EMAIL_FROM` | optional; defaults to the SMTP user |
-
-New-entry notifications (every sign-up, survey and contact message) are separate: a Baserow automation ("Lade website: meldingen") emails them.
+Every new sign-up, survey answer and contact message is emailed to the owner by a Baserow automation ("Lade website: meldingen"). If saving in Baserow fails, the visitor sees "Dat lukte niet…" and the error is logged in the Vercel function logs.
 
 ### Bot and abuse protection
 

@@ -26,7 +26,6 @@ export const POST: APIRoute = async ({ request }) => {
 
   return saveSubmission({
     form: 'waitlist',
-    table: 'Wachtlijst',
     tableId: BASEROW_WAITLIST_TABLE_ID,
     fields: { 'E-mail': email, Bron: source, 'Ingeschreven op': new Date().toISOString() },
   });
